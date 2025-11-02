@@ -1,7 +1,7 @@
 Assignment 5 – Refactored Code Smells (Simplified)
 
 1. Primitive obsession with the space sentinel
-• Original issue: In several parts of src/Game.ts (lines 2, 7, 18, 66, 87), the code used the string ' ' (a space) to represent an empty spot on the board.
+• Original issue: In several parts of src/Game.ts (lines 2, 7, 18, 66, 87), the code used the string ' ' to represent an empty spot on the board.
 • Fix: Created PlayerSymbol and TileSymbol types, added a NO_WINNER_SYMBOL constant, and changed the board to use null for empty tiles.
 • Why it’s better: Removes the “magic” space character, makes the code safer and clearer, and explicitly shows when a tile is empty.
 
@@ -12,7 +12,7 @@ Assignment 5 – Refactored Code Smells (Simplified)
 
 3. Complicated conditionals hidden by comments
 • Original issue: In lines 6–24 of Game.ts, the logic had deep if statements with comments trying to explain what was happening.
-• Fix: Replaced the nested conditionals with clear helper methods — validateFirstMove and ensureNextPlayer. Removed the comments since the method names explain the logic.
+• Fix: Replaced the nested conditionals with clear helper methods - validateFirstMove and ensureNextPlayer. Removed the comments since the method names explain the logic.
 • Why it’s better: The code is now self-explanatory and easier to maintain.
 
 4. Data class and message chain through Tile
@@ -23,4 +23,4 @@ Assignment 5 – Refactored Code Smells (Simplified)
 5. Dead code in AddTileAt
 • Original issue: Line 99 created a tile object that was never actually used.
 • Fix: Removed the unused code as part of the new Board implementation.
-• Why it’s better: Avoids confusion and unnecessary work — the code path is now clean and focused.
+• Why it’s better: Avoids confusion and unnecessary work - the code path is now clean and focused.
